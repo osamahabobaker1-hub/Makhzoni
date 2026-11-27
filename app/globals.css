@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+body {
+  background-color: #aaacb0 !important;
+  @apply text-slate-900 dark:bg-[#07070a] dark:text-gray-100 transition-colors duration-300;
+}
+
+/* تأثير التوهج الفاخر والحدود الواضحة والمميزة للبطاقات والأزرار */
+.glow-btn {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.25s ease-in-out;
+}
+
+.glow-btn:hover {
+  box-shadow: 0 6px 25px rgba(147, 51, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  border-color: rgba(147, 51, 235, 0.6);
+}
+
+/* إضافة حواف واضحة ومحددة لجميع الأزرار غير النشطة وعناصر التحكم */
+button:not(.bg-purple-600), .sidebar-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* تنسيق خاص للبطاقات الكبرى لتعطي نفس الانعكاس المضيء من الأعلى */
+div[style*="background-color: #2f3133"], .dark\:bg-gray-900 {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+@media print {
+  /* إخفاء القائمة الجانبية وأزرار النظام أثناء الطباعة والتركيز على المحتوى فقط */
+  aside, .no-print {
+    display: none !important;
+  }
+
+  /* جعل المحتوى الرئيسي يتوسع على كامل ورقة الطباعة */
+  main {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* إزالة الرأس والذيل الافتراضيين للمتصفح إذا لزم الأمر */
+  @page {
+    margin: 1cm;
+  }
+}
